@@ -4,7 +4,7 @@ const { obtenerRespuestaMrX } = require('./ai.js');
 const reglas = require('./reglas.js');
 
 // ⚙️ CONFIGURACIÓN GLOBAL
-const NUMERO_MONITOR = '59895668179@c.us'; // <-- TU NÚMERO DE ALERTAS AQUÍ
+const NUMERO_MONITOR = '51968027911@c.us'; // <-- TU NÚMERO DE ALERTAS AQUÍ
 const tiempoInicio = Date.now() / 1000;
 const buffersMensajes = {};
 const procesandoChat = new Set();
