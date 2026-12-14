@@ -138,7 +138,14 @@ REGLAS DE FORMATO:
                 const errorMsg = e.message ? e.message.toLowerCase() : String(e).toLowerCase();
                 
                 console.log(`❌ Error en ${modeloActual}: ${errorMsg}`);
-                
+
+                // 🔑 Llave inválida o sin plan (403/401): fallará con todos los modelos. Se salta esa llave 24 h.
+                if (status === 403 || status === 401 || /\[(401|403)\b|forbidden|api key not valid/.test(errorMsg)) {
+                    console.log(`🚫 ${tipoKey} rechazada por Google. Se deja de usar por 24 h.`);
+                    for (const m of MODELOS_IA) modelosVetados[`${currentKey}_${m}`] = Date.now() + 24 * 60 * 60 * 1000;
+                    break;
+                }
+
                 if (status === 429 || errorMsg.includes("429")) {
                     let tiempoVetoMs = 24 * 60 * 60 * 1000; 
                     let vetoCorto = false;

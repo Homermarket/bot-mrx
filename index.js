@@ -1,5 +1,9 @@
 const client = require('./whatsapp');
 const { manejarMensaje, manejarMensajePropio } = require('./handler');
+const { iniciarControl } = require('./control');
+
+// 🎛️ Encendido/apagado, pausas y respuestas automáticas: se editan desde el sistema Mr. X
+iniciarControl();
 
 // Escuchar mensajes entrantes de clientes
 client.on('message', async (message) => {

@@ -1,5 +1,6 @@
 const admin = require("firebase-admin");
-const serviceAccount = require("./serviceAccountKey.json");
+// En el servidor el archivo se monta como serviceAccountKey.json.json (ver docker-compose.yml)
+const serviceAccount = require("./serviceAccountKey.json.json");
 
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount)
@@ -35,4 +36,4 @@ async function obtenerCatalogoFirebase() {
     }
 }
 
-module.exports = { obtenerCatalogoFirebase };
+module.exports = { obtenerCatalogoFirebase, db, admin };
